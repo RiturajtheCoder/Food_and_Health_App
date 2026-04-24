@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Nutrition Coach</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Profile -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-leaf"></i>
+                <h2>AI NutriCoach</h2>
+            </div>
+            
+            <form id="profile-form" class="profile-section">
+                <h3>Your Profile</h3>
+                <div class="input-group">
+                    <label>Goal</label>
+                    <select id="goal" required>
+                        <option value="weight loss">Weight Loss</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="muscle gain">Muscle Gain</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Diet</label>
+                    <select id="preference" required>
+                        <option value="non-veg">Non-Veg</option>
+                        <option value="veg">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Age</label>
+                    <input type="number" id="age" placeholder="e.g. 25" required>
+                </div>
+                <div class="input-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" id="weight" placeholder="e.g. 70" required>
+                </div>
+            </form>
+            
+            <div class="history-section">
+                <h3>Recent History</h3>
+                <div id="history-list" class="history-list">
+                    <!-- History items will be inserted here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div>
+                        <h1>Welcome to your AI Nutrition Coach</h1>
+                        <p>Log your meals, get smart insights, and build healthier habits.</p>
+                    </div>
+                </div>
+                <div class="tabs">
+                    <button class="tab-btn active" id="tab-chat">Chat Coach</button>
+                    <button class="tab-btn" id="tab-menu">Healthy Menu</button>
+                </div>
+            </header>
+
+            <!-- Chat View -->
+            <div id="view-chat" class="view-section active">
+                <div class="chat-area">
+                    <div id="messages" class="messages">
+                        <div class="message ai-message">
+                            <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                            <div class="content">
+                                Hello! I'm your AI Nutrition Coach. Tell me what you've eaten recently, and I'll give you feedback! (Make sure to fill out your profile on the left first).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <form id="food-form">
+                        <input type="text" id="food-input" placeholder="e.g., I had a burger and fries for lunch..." required autocomplete="off">
+                        <button type="submit" id="send-btn">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Menu View -->
+            <div id="view-menu" class="view-section">
+                <div class="menu-container">
+                    <h2>Recommended Healthy Meals</h2>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Order highly-rated nutritious meals directly.</p>
+                    <div class="menu-grid" id="menu-grid">
+                        <!-- Menu items will be inserted here via JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
